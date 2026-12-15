@@ -6,6 +6,7 @@
 
 [![Modrinth](https://img.shields.io/badge/Modrinth-Simple%20Auto%20Sprint-000000?style=for-the-badge)](https://modrinth.com/mod/simple-auto-sprint)
 [![License](https://img.shields.io/badge/License-LGPL--3.0--or--later-000000?style=for-the-badge)](LICENSE)
+[![Discord](https://img.shields.io/badge/Discord-Join%20Server-000000?style=for-the-badge)](https://discord.gg/mVmcVgmpV3)
 [![Fabric](https://img.shields.io/badge/Fabric-1.16.5%20%E2%80%93%2026.4-000000?style=for-the-badge)](https://modrinth.com/mod/simple-auto-sprint/versions?l=fabric)
 [![Quilt](https://img.shields.io/badge/Quilt-1.16.5%20%E2%80%93%2026.3-000000?style=for-the-badge)](https://modrinth.com/mod/simple-auto-sprint/versions?l=quilt)
 [![NeoForge](https://img.shields.io/badge/NeoForge-1.20.4%20%E2%80%93%2026.4-000000?style=for-the-badge)](https://modrinth.com/mod/simple-auto-sprint/versions?l=neoforge)
