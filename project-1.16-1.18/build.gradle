@@ -11,7 +11,7 @@ if (!targetPropsFile.exists()) {
 def targetProps = new Properties()
 targetPropsFile.withInputStream { targetProps.load(it) }
 
-def modVersion = '1.1.0'
+def modVersion = '1.1.1'
 def javaVer = Integer.parseInt(targetProps.getProperty('java_version'))
 def compatDir = targetProps.getProperty('compat_dir')
 version = "${modVersion}-${targetProps.getProperty('jar_suffix')}"
