@@ -1,0 +1,26 @@
+modLoader="javafml"
+loaderVersion="${loader_range}"
+license="LGPL-3.0-or-later"
+issueTrackerURL="https://github.com/creamblyy/SimpleAutoSprint/issues"
+
+[[mods]]
+modId="simpleautosprint"
+version="${version}"
+displayName="SimpleAutoSprint"
+displayURL="https://github.com/creamblyy/SimpleAutoSprint"
+authors="creamblyy"
+description='''Automatically maintains sprint state and prevents sprint reset on various events.'''
+
+[[dependencies.simpleautosprint]]
+modId="forge"
+mandatory=true
+versionRange="${forge_range}"
+ordering="NONE"
+side="CLIENT"
+
+[[dependencies.simpleautosprint]]
+modId="minecraft"
+mandatory=true
+versionRange="${minecraft_range}"
+ordering="NONE"
+side="CLIENT"

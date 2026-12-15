@@ -1,0 +1,55 @@
+plugins {
+    id 'net.minecraftforge.gradle' version '[6.0,6.2)'
+}
+
+def mcTarget = project.findProperty('mc') ?: '1.15.2'
+def propsFile = file("versions/${mcTarget}.properties")
+if (!propsFile.exists()) {
+    throw new GradleException("Unknown target: ${mcTarget}")
+}
+def p = new Properties()
+propsFile.withInputStream { p.load(it) }
+
+version = "1.1.1-forge-${mcTarget}"
+group = 'creamblyy.simpleautosprint'
+
+base {
+    archivesName = 'SimpleAutoSprint'
+}
+
+minecraft {
+    mappings channel: 'official', version: mcTarget
+}
+
+dependencies {
+    minecraft "net.minecraftforge:forge:${p.getProperty('forge_version')}"
+}
+
+processResources {
+    def rp = [
+        version         : '1.1.1',
+        loader_range    : p.getProperty('loader_range'),
+        forge_range     : p.getProperty('forge_range'),
+        minecraft_range : p.getProperty('minecraft_range')
+    ]
+    inputs.properties rp
+    filesMatching('META-INF/mods.toml') {
+        expand rp
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    it.options.encoding = 'UTF-8'
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_1_8
+    targetCompatibility = JavaVersion.VERSION_1_8
+}
+
+jar {
+    from('LICENSE') {
+        rename { "${it}_${base.archivesName.get()}" }
+    }
+    finalizedBy('reobfJar')
+}
