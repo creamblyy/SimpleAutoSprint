@@ -9,7 +9,7 @@
 [![Fabric](https://img.shields.io/badge/Fabric-1.16.5%20%E2%80%93%2026.4-000000?style=for-the-badge)](https://modrinth.com/mod/simple-auto-sprint/versions?l=fabric)
 [![Quilt](https://img.shields.io/badge/Quilt-1.16.5%20%E2%80%93%2026.3-000000?style=for-the-badge)](https://modrinth.com/mod/simple-auto-sprint/versions?l=quilt)
 [![NeoForge](https://img.shields.io/badge/NeoForge-1.20.4%20%E2%80%93%2026.4-000000?style=for-the-badge)](https://modrinth.com/mod/simple-auto-sprint/versions?l=neoforge)
-[![Forge](https://img.shields.io/badge/Forge-1.16.5%20%E2%80%93%201.20.1-000000?style=for-the-badge)](https://modrinth.com/mod/simple-auto-sprint/versions?l=forge)
+[![Forge](https://img.shields.io/badge/Forge-1.8.9%20%E2%80%93%201.20.1-000000?style=for-the-badge)](https://modrinth.com/mod/simple-auto-sprint/versions?l=forge)
 
 </div>
 
@@ -35,6 +35,9 @@
 | **NeoForge** | `1.20.4`, `1.20.6`, `1.21.1` – `1.21.11`, `26.1.x` – `26.4` | [`project-neoforge`](project-neoforge) |
 | **Forge** | `1.18.2`, `1.19.2`, `1.20.1` | [`project-forge`](project-forge) |
 | **Forge** | `1.16.5` | [`project-forge-1.16.5`](project-forge-1.16.5) |
+| **Forge (Standalone)** | `1.14.4`, `1.15.2` | [`project-forge-1.14-1.15`](project-forge-1.14-1.15) |
+| **Forge (Standalone)** | `1.12.2` | [`project-forge-1.12.2`](project-forge-1.12.2) |
+| **Forge (Standalone)** | `1.8.9` | [`project-forge-1.8.9`](project-forge-1.8.9) |
 
 ## Building from Source
 
