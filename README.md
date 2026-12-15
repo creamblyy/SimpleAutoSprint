@@ -7,6 +7,7 @@
 [![Modrinth](https://img.shields.io/badge/Modrinth-Simple%20Auto%20Sprint-000000?style=for-the-badge)](https://modrinth.com/mod/simple-auto-sprint)
 [![License](https://img.shields.io/badge/License-LGPL--3.0--or--later-000000?style=for-the-badge)](LICENSE)
 [![Fabric](https://img.shields.io/badge/Fabric-1.16.5%20%E2%80%93%2026.4-000000?style=for-the-badge)](https://modrinth.com/mod/simple-auto-sprint/versions?l=fabric)
+[![Quilt](https://img.shields.io/badge/Quilt-1.16.5%20%E2%80%93%2026.3-000000?style=for-the-badge)](https://modrinth.com/mod/simple-auto-sprint/versions?l=quilt)
 [![NeoForge](https://img.shields.io/badge/NeoForge-1.20.4%20%E2%80%93%2026.4-000000?style=for-the-badge)](https://modrinth.com/mod/simple-auto-sprint/versions?l=neoforge)
 
 </div>
@@ -25,11 +26,11 @@
 
 | Loader | Minecraft Versions | Project Folder |
 | :--- | :--- | :--- |
-| **Fabric** | `26.1.x`, `26.2`, `26.3`, `26.4` | [`project-26`](project-26) |
-| **Fabric** | `1.21.1` – `1.21.11` | [`project-1.21`](project-1.21) |
-| **Fabric** | `1.20` – `1.20.6` | [`project-1.20`](project-1.20) |
-| **Fabric** | `1.19` – `1.19.4` | [`project-1.19`](project-1.19) |
-| **Fabric** | `1.16.5` – `1.18.2` | [`project-1.16-1.18`](project-1.16-1.18) |
+| **Fabric / Quilt** | `26.1.x`, `26.2`, `26.3`, `26.4` *(Quilt up to `26.3`)* | [`project-26`](project-26) |
+| **Fabric / Quilt** | `1.21.1` – `1.21.11` | [`project-1.21`](project-1.21) |
+| **Fabric / Quilt** | `1.20` – `1.20.6` | [`project-1.20`](project-1.20) |
+| **Fabric / Quilt** | `1.19` – `1.19.4` | [`project-1.19`](project-1.19) |
+| **Fabric / Quilt** | `1.16.5` – `1.18.2` | [`project-1.16-1.18`](project-1.16-1.18) |
 | **NeoForge** | `1.20.4`, `1.20.6`, `1.21.1` – `1.21.11`, `26.1.x` – `26.4` | [`project-neoforge`](project-neoforge) |
 
 ## Building from Source
