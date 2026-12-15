@@ -1,0 +1,13 @@
+{
+    "text.autoconfig.simpleautosprint.title": "SimpleAutoSprint Settings",
+    "text.autoconfig.simpleautosprint.option.isAutoSprintEnabled": "Auto Sprint",
+    "text.autoconfig.simpleautosprint.option.isAutoSprintEnabled.@Tooltip": "Automatically sprint when moving forward",
+    "text.autoconfig.simpleautosprint.option.keepSprintAfterAttack": "Keep Sprint After Attack",
+    "text.autoconfig.simpleautosprint.option.keepSprintAfterAttack.@Tooltip": "Prevent sprint from being reset when attacking",
+    "text.autoconfig.simpleautosprint.option.keepSprintOnLadders": "Keep Sprint on Ladders",
+    "text.autoconfig.simpleautosprint.option.keepSprintOnLadders.@Tooltip": "Maintain sprint while climbing ladders",
+    "text.autoconfig.simpleautosprint.option.keepSprintInWater": "Keep Sprint in Water",
+    "text.autoconfig.simpleautosprint.option.keepSprintInWater.@Tooltip": "Maintain sprint while in water",
+    "text.autoconfig.simpleautosprint.option.keepSprintOnCollision": "Keep Sprint on Collision",
+    "text.autoconfig.simpleautosprint.option.keepSprintOnCollision.@Tooltip": "Prevent sprint from being reset when hitting a wall"
+}

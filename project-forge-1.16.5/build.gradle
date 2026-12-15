@@ -1,0 +1,52 @@
+plugins {
+    id 'net.minecraftforge.gradle' version '[6.0,6.2)'
+    id 'org.spongepowered.mixin' version '0.7.+'
+}
+
+version = '1.1.1-forge-1.16.5'
+group = 'creamblyy.simpleautosprint'
+
+base {
+    archivesName = 'SimpleAutoSprint'
+}
+
+minecraft {
+    mappings channel: 'official', version: '1.16.5'
+}
+
+mixin {
+    add sourceSets.main, 'simpleautosprint.refmap.json'
+    config 'simpleautosprint.mixins.json'
+}
+
+repositories {
+    maven {
+        name = 'Modrinth'
+        url = 'https://api.modrinth.com/maven'
+    }
+}
+
+dependencies {
+    minecraft 'net.minecraftforge:forge:1.16.5-36.2.34'
+    implementation fg.deobf('maven.modrinth:cloth-config:i0ExoqTD')
+    annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
+}
+
+tasks.withType(JavaCompile).configureEach {
+    it.options.encoding = 'UTF-8'
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_1_8
+    targetCompatibility = JavaVersion.VERSION_1_8
+}
+
+jar {
+    from('LICENSE') {
+        rename { "${it}_${base.archivesName.get()}" }
+    }
+    manifest {
+        attributes('MixinConfigs': 'simpleautosprint.mixins.json')
+    }
+    finalizedBy('reobfJar')
+}
