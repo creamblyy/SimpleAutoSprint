@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: LGPL-3.0-or-later
+// Copyright (C) 2026 creamblyy
+
 package creamblyy.simpleautosprint.mixin;
 
 import com.llamalad7.mixinextras.injector.v2.WrapWithCondition;
