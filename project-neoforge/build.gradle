@@ -1,0 +1,92 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.150'
+}
+
+def mcTarget = project.findProperty('mc') ?: '26.4'
+def targetPropsFile = file("versions/${mcTarget}.properties")
+if (!targetPropsFile.exists()) {
+    throw new GradleException("Unknown target version: ${mcTarget} (missing ${targetPropsFile})")
+}
+
+def targetProps = new Properties()
+targetPropsFile.withInputStream { targetProps.load(it) }
+
+def modVersion = '1.1.0'
+def javaVer = Integer.parseInt(targetProps.getProperty('java_version'))
+def compatDir = targetProps.getProperty('compat_dir')
+def tomlTemplate = targetProps.getProperty('toml_dir')
+
+version = "${modVersion}-neoforge-${targetProps.getProperty('jar_suffix')}"
+group = 'creamblyy.simpleautosprint'
+
+base {
+    archivesName = 'SimpleAutoSprint'
+}
+
+java {
+    sourceCompatibility = JavaVersion.toVersion(javaVer)
+    targetCompatibility = JavaVersion.toVersion(javaVer)
+}
+
+neoForge {
+    version = targetProps.getProperty('neoforge_version')
+}
+
+sourceSets {
+    main {
+        java {
+            srcDir "src/compat/${compatDir}/java"
+        }
+        resources {
+            srcDir "src/toml/${tomlTemplate}/resources"
+        }
+    }
+}
+
+repositories {
+    maven {
+        name = 'Modrinth'
+        url = 'https://api.modrinth.com/maven'
+    }
+    maven {
+        name = 'Shedaniel'
+        url = 'https://maven.shedaniel.me/'
+    }
+}
+
+dependencies {
+    implementation "maven.modrinth:cloth-config:${targetProps.getProperty('cloth_config_version')}"
+}
+
+processResources {
+    def props = [
+        version          : modVersion,
+        minecraft_range  : targetProps.getProperty('minecraft_range'),
+        neoforge_range   : targetProps.getProperty('neoforge_range'),
+        loader_range     : targetProps.getProperty('loader_range'),
+        cloth_config_min : targetProps.getProperty('cloth_config_min'),
+        java_compat      : "JAVA_${javaVer}"
+    ]
+    inputs.properties props
+
+    filesMatching(['META-INF/neoforge.mods.toml', 'META-INF/mods.toml', 'simpleautosprint.mixins.json']) {
+        expand props
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    it.options.release = javaVer
+    it.options.encoding = 'UTF-8'
+}
+
+jar {
+    from('LICENSE') {
+        rename { "${it}_${base.archivesName.get()}" }
+    }
+    if (tomlTemplate == 'legacy-1.20.4') {
+        manifest {
+            attributes('MixinConfigs': 'simpleautosprint.mixins.json')
+        }
+    }
+}

@@ -1,0 +1,40 @@
+name: Bug Report
+description: Report a bug or crash in Simple Auto Sprint
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: loader
+    attributes:
+      label: Mod Loader
+      options:
+        - Fabric
+        - NeoForge
+    validations:
+      required: true
+  - type: input
+    id: mc_version
+    attributes:
+      label: Minecraft Version
+      placeholder: "e.g. 26.4, 1.21.11, 1.20.1"
+    validations:
+      required: true
+  - type: input
+    id: mod_version
+    attributes:
+      label: Simple Auto Sprint Version
+      placeholder: "e.g. 1.1.0"
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Clear description of the bug and steps to reproduce it.
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Crash Report / latest.log (if applicable)
+      render: text

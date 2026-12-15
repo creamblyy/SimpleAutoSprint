@@ -1,0 +1,74 @@
+plugins {
+    id 'net.fabricmc.fabric-loom-remap' version '1.20.2'
+}
+
+def mcTarget = project.findProperty('mc') ?: '1.19.4'
+def targetPropsFile = file("versions/${mcTarget}.properties")
+if (!targetPropsFile.exists()) {
+    throw new GradleException("Unknown target version: ${mcTarget} (missing ${targetPropsFile})")
+}
+
+def targetProps = new Properties()
+targetPropsFile.withInputStream { targetProps.load(it) }
+
+def modVersion = '1.1.0'
+version = "${modVersion}-${targetProps.getProperty('jar_suffix')}"
+group = 'creamblyy.simpleautosprint'
+
+base {
+    archivesName = 'SimpleAutoSprint'
+}
+
+repositories {
+    maven {
+        name = 'Modrinth'
+        url = 'https://api.modrinth.com/maven'
+    }
+    maven {
+        name = 'Shedaniel'
+        url = 'https://maven.shedaniel.me/'
+    }
+    maven {
+        name = 'Terraformers'
+        url = 'https://maven.terraformersmc.com/'
+    }
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${targetProps.getProperty('minecraft_version')}"
+    mappings loom.officialMojangMappings()
+    modImplementation "net.fabricmc:fabric-loader:${targetProps.getProperty('loader_version')}"
+    modImplementation "maven.modrinth:cloth-config:${targetProps.getProperty('cloth_config_version')}"
+    modImplementation "maven.modrinth:modmenu:${targetProps.getProperty('modmenu_version')}"
+}
+
+processResources {
+    def props = [
+        version          : modVersion,
+        minecraft_range  : targetProps.getProperty('minecraft_range'),
+        loader_min       : targetProps.getProperty('loader_min'),
+        cloth_config_min : targetProps.getProperty('cloth_config_min'),
+        modmenu_min      : targetProps.getProperty('modmenu_min')
+    ]
+    inputs.properties props
+
+    filesMatching('fabric.mod.json') {
+        expand props
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    it.options.release = 17
+    it.options.encoding = 'UTF-8'
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
+}
+
+jar {
+    from('LICENSE') {
+        rename { "${it}_${base.archivesName.get()}" }
+    }
+}

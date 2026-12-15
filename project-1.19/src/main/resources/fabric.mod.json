@@ -1,0 +1,33 @@
+{
+    "schemaVersion": 1,
+    "id": "simpleautosprint",
+    "version": "${version}",
+    "name": "SimpleAutoSprint",
+    "description": "Automatically maintains sprint state and prevents sprint reset on various events.",
+    "authors": [
+        "creamblyy"
+    ],
+    "contact": {},
+    "license": "LGPL-3.0-or-later",
+    "environment": "client",
+    "entrypoints": {
+        "client": [
+            "creamblyy.simpleautosprint.fabric.SimpleAutoSprintClient"
+        ],
+        "modmenu": [
+            "creamblyy.simpleautosprint.fabric.integration.ModMenuIntegration"
+        ]
+    },
+    "mixins": [
+        "simpleautosprint.mixins.json"
+    ],
+    "depends": {
+        "fabricloader": ">=${loader_min}",
+        "minecraft": "${minecraft_range}",
+        "java": ">=17",
+        "cloth-config": ">=${cloth_config_min}"
+    },
+    "recommends": {
+        "modmenu": ">=${modmenu_min}"
+    }
+}
