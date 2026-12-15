@@ -1,0 +1,13 @@
+{
+    "required": true,
+    "package": "creamblyy.simpleautosprint.mixin",
+    "compatibilityLevel": "${java_compat}",
+    "refmap": "simpleautosprint.refmap.json",
+    "client": [
+        "LocalPlayerMixin",
+        "PlayerEntityMixin"
+    ],
+    "injectors": {
+        "defaultRequire": 1
+    }
+}

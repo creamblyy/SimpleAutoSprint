@@ -1,0 +1,89 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev.legacyforge' version '2.0.150'
+}
+
+def mcTarget = project.findProperty('mc') ?: '1.20.1'
+def targetPropsFile = file("versions/${mcTarget}.properties")
+if (!targetPropsFile.exists()) {
+    throw new GradleException("Unknown target version: ${mcTarget} (missing ${targetPropsFile})")
+}
+
+def targetProps = new Properties()
+targetPropsFile.withInputStream { targetProps.load(it) }
+
+def modVersion = '1.1.1'
+def javaVer = Integer.parseInt(targetProps.getProperty('java_version'))
+def compatDir = targetProps.getProperty('compat_dir')
+
+version = "${modVersion}-forge-${targetProps.getProperty('jar_suffix')}"
+group = 'creamblyy.simpleautosprint'
+
+base {
+    archivesName = 'SimpleAutoSprint'
+}
+
+java {
+    sourceCompatibility = JavaVersion.toVersion(javaVer)
+    targetCompatibility = JavaVersion.toVersion(javaVer)
+}
+
+legacyForge {
+    version = targetProps.getProperty('forge_version')
+}
+
+mixin {
+    add sourceSets.main, 'simpleautosprint.refmap.json'
+    config 'simpleautosprint.mixins.json'
+}
+
+sourceSets {
+    main {
+        java {
+            srcDir "src/compat/${compatDir}/java"
+        }
+    }
+}
+
+repositories {
+    maven {
+        name = 'Modrinth'
+        url = 'https://api.modrinth.com/maven'
+    }
+}
+
+dependencies {
+    modImplementation "maven.modrinth:cloth-config:${targetProps.getProperty('cloth_config_version')}"
+    annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
+}
+
+processResources {
+    def props = [
+        version          : modVersion,
+        minecraft_range  : targetProps.getProperty('minecraft_range'),
+        forge_range      : targetProps.getProperty('forge_range'),
+        loader_range     : targetProps.getProperty('loader_range'),
+        cloth_config_id  : targetProps.getProperty('cloth_config_id'),
+        cloth_config_min : targetProps.getProperty('cloth_config_min'),
+        java_compat      : "JAVA_${javaVer}"
+    ]
+    inputs.properties props
+
+    filesMatching(['META-INF/mods.toml', 'simpleautosprint.mixins.json']) {
+        expand props
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    it.options.release = javaVer
+    it.options.encoding = 'UTF-8'
+}
+
+jar {
+    from('LICENSE') {
+        rename { "${it}_${base.archivesName.get()}" }
+    }
+    manifest {
+        attributes('MixinConfigs': 'simpleautosprint.mixins.json')
+    }
+}
