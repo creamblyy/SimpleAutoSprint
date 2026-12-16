@@ -5,10 +5,13 @@ package creamblyy.simpleautosprint.fabric;
 
 import creamblyy.simpleautosprint.config.SimpleAutoSprintConfig;
 import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.loader.api.FabricLoader;
 
 public class SimpleAutoSprintClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
-        SimpleAutoSprintConfig.register();
+        SimpleAutoSprintConfig.load(
+            FabricLoader.getInstance().getConfigDir().resolve("simpleautosprint.json").toFile()
+        );
     }
 }

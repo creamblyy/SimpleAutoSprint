@@ -22,6 +22,9 @@ public abstract class LocalPlayerMixin {
             return;
         }
         LocalPlayer player = (LocalPlayer) (Object) this;
+        if (!config.sprintWhileFlying && player.getAbilities().flying) {
+            return;
+        }
         if (player.isSprinting() || !simpleautosprint$canMaintainSprint(player)) {
             return;
         }
@@ -52,6 +55,9 @@ public abstract class LocalPlayerMixin {
             return true;
         }
         if (!simpleautosprint$canMaintainSprint(player)) {
+            return true;
+        }
+        if (!config.sprintWhileFlying && player.getAbilities().flying) {
             return true;
         }
         boolean onLadder = player.onClimbable();

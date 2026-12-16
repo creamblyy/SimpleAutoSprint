@@ -22,6 +22,7 @@ public abstract class LocalPlayerMixin {
             return;
         }
         LocalPlayer player = (LocalPlayer) (Object) this;
+        if (!config.sprintWhileFlying && player.getAbilities().flying) { return; }
         if (player.isSprinting() || !simpleautosprint$canMaintainSprint(player)) {
             return;
         }

@@ -22,6 +22,7 @@ public abstract class LocalPlayerMixin {
             return;
         }
         ClientPlayerEntity player = (ClientPlayerEntity) (Object) this;
+        if (!config.sprintWhileFlying && player.abilities.flying) { return; }
         if (player.isSprinting() || !simpleautosprint$canMaintainSprint(player)) {
             return;
         }

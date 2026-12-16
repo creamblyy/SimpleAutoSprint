@@ -12,10 +12,13 @@ if (!targetPropsFile.exists()) {
 def targetProps = new Properties()
 targetPropsFile.withInputStream { targetProps.load(it) }
 
-def modVersion = '1.1.1'
+def modVersion = '1.2.0'
 def javaVer = Integer.parseInt(targetProps.getProperty('java_version'))
 def compatDir = targetProps.getProperty('compat_dir')
 def tomlTemplate = targetProps.getProperty('toml_dir')
+def keyCompat = (mcTarget in ['1.21.9', '1.21.10', '1.21.11', '26.1', '26.2', '26.3', '26.4']) ? 'key-category' : 'key-legacy'
+def mcCompat = mcTarget.startsWith('26.') ? 'mc-26' : 'mc-legacy'
+def hudCompat = mcTarget.startsWith('1.20') ? 'hud-1.20' : (mcTarget.startsWith('1.21') ? 'hud-1.21' : (mcTarget == '26.1' ? 'hud-26.1' : 'hud-26.2'))
 
 version = "${modVersion}-neoforge-${targetProps.getProperty('jar_suffix')}"
 group = 'creamblyy.simpleautosprint'
@@ -37,6 +40,9 @@ sourceSets {
     main {
         java {
             srcDir "src/compat/${compatDir}/java"
+            srcDir "src/compat/${keyCompat}/java"
+            srcDir "src/compat/${mcCompat}/java"
+            srcDir "src/compat/${hudCompat}/java"
         }
         resources {
             srcDir "src/toml/${tomlTemplate}/resources"

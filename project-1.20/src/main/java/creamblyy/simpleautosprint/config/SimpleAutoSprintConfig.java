@@ -3,44 +3,61 @@
 
 package creamblyy.simpleautosprint.config;
 
-import me.shedaniel.autoconfig.AutoConfig;
-import me.shedaniel.autoconfig.ConfigData;
-import me.shedaniel.autoconfig.annotation.Config;
-import me.shedaniel.autoconfig.annotation.ConfigEntry.Gui.Tooltip;
-import me.shedaniel.autoconfig.serializer.GsonConfigSerializer;
-import net.minecraft.client.gui.screens.Screen;
+import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
 
-@Config(name = "simpleautosprint")
-public class SimpleAutoSprintConfig implements ConfigData {
-    private static volatile boolean registered = false;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.InputStreamReader;
+import java.io.OutputStreamWriter;
+import java.io.Reader;
+import java.io.Writer;
+import java.nio.charset.StandardCharsets;
 
-    @Tooltip
+public class SimpleAutoSprintConfig {
+    private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
+    private static volatile SimpleAutoSprintConfig instance = new SimpleAutoSprintConfig();
+    private static volatile File configFile;
+
     public boolean isAutoSprintEnabled = true;
-
-    @Tooltip
     public boolean keepSprintAfterAttack = true;
-
-    @Tooltip
     public boolean keepSprintOnLadders = true;
-
-    @Tooltip
     public boolean keepSprintInWater = true;
-
-    @Tooltip
     public boolean keepSprintOnCollision = true;
+    public boolean sprintWhileFlying = true;
+    public boolean showHudIndicator = false;
 
     public static SimpleAutoSprintConfig getInstance() {
-        return !registered ? null : AutoConfig.getConfigHolder(SimpleAutoSprintConfig.class).getConfig();
+        return instance;
     }
 
-    public static Screen createScreen(Screen parent) {
-        return AutoConfig.getConfigScreen(SimpleAutoSprintConfig.class, parent).get();
+    public static void load(File file) {
+        configFile = file;
+        if (file != null && file.exists()) {
+            try (Reader reader = new InputStreamReader(new FileInputStream(file), StandardCharsets.UTF_8)) {
+                SimpleAutoSprintConfig loaded = GSON.fromJson(reader, SimpleAutoSprintConfig.class);
+                if (loaded != null) {
+                    instance = loaded;
+                }
+            } catch (Exception ignored) {
+            }
+        }
+        save();
     }
 
-    public static void register() {
-        if (!registered) {
-            AutoConfig.register(SimpleAutoSprintConfig.class, GsonConfigSerializer::new);
-            registered = true;
+    public static void save() {
+        File file = configFile;
+        if (file == null) {
+            return;
+        }
+        File parent = file.getParentFile();
+        if (parent != null && !parent.exists()) {
+            parent.mkdirs();
+        }
+        try (Writer writer = new OutputStreamWriter(new FileOutputStream(file), StandardCharsets.UTF_8)) {
+            GSON.toJson(instance, writer);
+        } catch (Exception ignored) {
         }
     }
 }

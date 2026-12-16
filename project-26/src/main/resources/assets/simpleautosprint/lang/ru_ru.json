@@ -1,0 +1,22 @@
+{
+  "text.autoconfig.simpleautosprint.title": "Настройки SimpleAutoSprint",
+  "text.autoconfig.simpleautosprint.option.isAutoSprintEnabled": "Автоспринт",
+  "text.autoconfig.simpleautosprint.option.isAutoSprintEnabled.@Tooltip": "Автоматически включать спринт при движении вперёд",
+  "text.autoconfig.simpleautosprint.option.keepSprintAfterAttack": "Сохранять спринт после удара",
+  "text.autoconfig.simpleautosprint.option.keepSprintAfterAttack.@Tooltip": "Не сбрасывать спринт при атаке мобов и игроков",
+  "text.autoconfig.simpleautosprint.option.keepSprintOnLadders": "Сохранять спринт на лестницах",
+  "text.autoconfig.simpleautosprint.option.keepSprintOnLadders.@Tooltip": "Поддерживать спринт при подъёме по лестницам и лианам",
+  "text.autoconfig.simpleautosprint.option.keepSprintInWater": "Сохранять спринт в воде",
+  "text.autoconfig.simpleautosprint.option.keepSprintInWater.@Tooltip": "Не сбрасывать спринт в мелкой воде",
+  "text.autoconfig.simpleautosprint.option.keepSprintOnCollision": "Сохранять спринт при столкновении",
+  "text.autoconfig.simpleautosprint.option.keepSprintOnCollision.@Tooltip": "Не сбрасывать спринт при касании стен",
+  "text.autoconfig.simpleautosprint.option.sprintWhileFlying": "Спринт в полёте (креатив)",
+  "text.autoconfig.simpleautosprint.option.sprintWhileFlying.@Tooltip": "Включать автоспринт во время полёта в творческом режиме",
+  "text.autoconfig.simpleautosprint.option.showHudIndicator": "Индикатор на экране (HUD)",
+  "text.autoconfig.simpleautosprint.option.showHudIndicator.@Tooltip": "Показывать компактный статус спринта в левом верхнем углу",
+  "key.simpleautosprint.toggle": "Вкл/выкл автоспринт",
+  "message.simpleautosprint.enabled": "Автоспринт: ВКЛ",
+  "message.simpleautosprint.disabled": "Автоспринт: ВЫКЛ",
+  "hud.simpleautosprint.sprinting": "[Спринт]",
+  "hud.simpleautosprint.ready": "[Автоспринт]"
+}

@@ -11,12 +11,21 @@ if (!targetPropsFile.exists()) {
 def targetProps = new Properties()
 targetPropsFile.withInputStream { targetProps.load(it) }
 
-def modVersion = '1.1.1'
+def modVersion = '1.2.0'
+def hudCompat = (mcTarget == '26.1') ? '26.1' : '26.2-26.4'
 version = "${modVersion}-${targetProps.getProperty('jar_suffix')}"
 group = 'creamblyy.simpleautosprint'
 
 base {
     archivesName = 'SimpleAutoSprint'
+}
+
+sourceSets {
+    main {
+        java {
+            srcDir "src/compat/${hudCompat}/java"
+        }
+    }
 }
 
 repositories {

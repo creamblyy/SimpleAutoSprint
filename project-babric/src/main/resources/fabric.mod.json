@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "id": "simpleautosprint",
+  "version": "${version}",
+  "name": "SimpleAutoSprint",
+  "description": "Lightweight automatic sprinting (sprint imitation for Beta 1.7.3).",
+  "authors": [
+    "creamblyy"
+  ],
+  "contact": {
+    "homepage": "https://modrinth.com/mod/simple-auto-sprint",
+    "sources": "https://github.com/creamblyy/SimpleAutoSprint",
+    "issues": "https://github.com/creamblyy/SimpleAutoSprint/issues"
+  },
+  "license": "LGPL-3.0-or-later",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "creamblyy.simpleautosprint.babric.SimpleAutoSprintBabric"
+    ]
+  },
+  "mixins": [
+    "simpleautosprint.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.14.0",
+    "minecraft": "1.0.0-beta.7.3"
+  }
+}

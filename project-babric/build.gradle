@@ -1,0 +1,54 @@
+plugins {
+    id 'fabric-loom' version '1.8.13'
+    id 'babric-loom-extension' version '1.8.10'
+}
+
+version = '1.1.1-babric-b1.7.3'
+group = 'creamblyy.simpleautosprint'
+
+base {
+    archivesName = 'SimpleAutoSprint'
+}
+
+repositories {
+    maven {
+        name = 'Babric'
+        url = 'https://maven.glass-launcher.net/babric'
+    }
+    maven {
+        name = 'Fabric'
+        url = 'https://maven.fabricmc.net/'
+    }
+    mavenCentral()
+}
+
+dependencies {
+    minecraft 'com.mojang:minecraft:b1.7.3'
+    mappings 'babric:barn:b1.7.3+build.9:v2'
+    modImplementation 'net.fabricmc:fabric-loader:0.16.10'
+}
+
+processResources {
+    def props = [version: '1.1.1']
+    inputs.properties props
+
+    filesMatching(['fabric.mod.json']) {
+        expand props
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    it.options.release = 8
+    it.options.encoding = 'UTF-8'
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_1_8
+    targetCompatibility = JavaVersion.VERSION_1_8
+}
+
+jar {
+    from('../LICENSE') {
+        rename { "${it}_${base.archivesName.get()}" }
+    }
+}

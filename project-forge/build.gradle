@@ -12,9 +12,10 @@ if (!targetPropsFile.exists()) {
 def targetProps = new Properties()
 targetPropsFile.withInputStream { targetProps.load(it) }
 
-def modVersion = '1.1.1'
+def modVersion = '1.2.0'
 def javaVer = Integer.parseInt(targetProps.getProperty('java_version'))
 def compatDir = targetProps.getProperty('compat_dir')
+def hudCompat = (mcTarget == '1.20.1') ? 'hud-graphics' : ((mcTarget == '1.19.2') ? 'hud-pose' : null)
 
 version = "${modVersion}-forge-${targetProps.getProperty('jar_suffix')}"
 group = 'creamblyy.simpleautosprint'
@@ -41,6 +42,9 @@ sourceSets {
     main {
         java {
             srcDir "src/compat/${compatDir}/java"
+            if (hudCompat != null) {
+                srcDir "src/compat/${hudCompat}/java"
+            }
         }
     }
 }

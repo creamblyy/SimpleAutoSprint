@@ -11,8 +11,9 @@ if (!targetPropsFile.exists()) {
 def targetProps = new Properties()
 targetPropsFile.withInputStream { targetProps.load(it) }
 
-def modVersion = '1.1.1'
+def modVersion = '1.2.0'
 def compatDir = targetProps.getProperty('compat_dir')
+def keyCompat = (mcTarget in ['1.21.9', '1.21.10', '1.21.11']) ? 'key-category' : 'key-legacy'
 version = "${modVersion}-${targetProps.getProperty('jar_suffix')}"
 group = 'creamblyy.simpleautosprint'
 
@@ -24,6 +25,7 @@ sourceSets {
     main {
         java {
             srcDir "src/compat/${compatDir}/java"
+            srcDir "src/compat/${keyCompat}/java"
         }
     }
 }

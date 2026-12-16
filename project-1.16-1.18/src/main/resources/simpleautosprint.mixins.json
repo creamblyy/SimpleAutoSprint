@@ -4,7 +4,7 @@
     "compatibilityLevel": "${java_compat}",
     "client": [
         "LocalPlayerMixin",
-        "PlayerEntityMixin"
+        "PlayerEntityMixin", "OptionsMixin", "MinecraftMixin", "HudMixin"
     ],
     "injectors": {
         "defaultRequire": 1

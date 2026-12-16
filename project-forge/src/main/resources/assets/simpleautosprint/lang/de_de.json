@@ -1,0 +1,22 @@
+{
+  "text.autoconfig.simpleautosprint.title": "SimpleAutoSprint-Einstellungen",
+  "text.autoconfig.simpleautosprint.option.isAutoSprintEnabled": "Auto-Sprint",
+  "text.autoconfig.simpleautosprint.option.isAutoSprintEnabled.@Tooltip": "Automatisch sprinten beim Vorwärtsbewegen",
+  "text.autoconfig.simpleautosprint.option.keepSprintAfterAttack": "Sprint nach Angriff behalten",
+  "text.autoconfig.simpleautosprint.option.keepSprintAfterAttack.@Tooltip": "Verhindert das Abbrechen des Sprints beim Angreifen",
+  "text.autoconfig.simpleautosprint.option.keepSprintOnLadders": "Sprint auf Leitern behalten",
+  "text.autoconfig.simpleautosprint.option.keepSprintOnLadders.@Tooltip": "Sprint beim Klettern auf Leitern beibehalten",
+  "text.autoconfig.simpleautosprint.option.keepSprintInWater": "Sprint im Wasser behalten",
+  "text.autoconfig.simpleautosprint.option.keepSprintInWater.@Tooltip": "Sprint in flachem Wasser beibehalten",
+  "text.autoconfig.simpleautosprint.option.keepSprintOnCollision": "Sprint bei Kollision behalten",
+  "text.autoconfig.simpleautosprint.option.keepSprintOnCollision.@Tooltip": "Sprint beim Berühren von Wänden nicht abbrechen",
+  "text.autoconfig.simpleautosprint.option.sprintWhileFlying": "Sprint beim Fliegen",
+  "text.autoconfig.simpleautosprint.option.sprintWhileFlying.@Tooltip": "Auto-Sprint beim Fliegen im Kreativmodus erlauben",
+  "text.autoconfig.simpleautosprint.option.showHudIndicator": "HUD-Anzeige",
+  "text.autoconfig.simpleautosprint.option.showHudIndicator.@Tooltip": "Zeigt eine kompakte Sprint-Statusanzeige oben links an",
+  "key.simpleautosprint.toggle": "Auto-Sprint umschalten",
+  "message.simpleautosprint.enabled": "Auto-Sprint: AN",
+  "message.simpleautosprint.disabled": "Auto-Sprint: AUS",
+  "hud.simpleautosprint.sprinting": "[Sprinten]",
+  "hud.simpleautosprint.ready": "[Auto-Sprint]"
+}

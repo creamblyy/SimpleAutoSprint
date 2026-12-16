@@ -1,0 +1,60 @@
+plugins {
+    id 'fabric-loom' version '1.8.13'
+    id 'legacy-looming' version '1.8.2'
+}
+
+def mcVersion = project.findProperty('mc') ?: '1.8.9'
+def yarnVersion = project.findProperty('yarn') ?: "${mcVersion}+build.604"
+
+version = "1.1.1-legacyfabric-${mcVersion}"
+group = 'creamblyy.simpleautosprint'
+
+base {
+    archivesName = 'SimpleAutoSprint'
+}
+
+repositories {
+    maven {
+        name = 'Legacy Fabric'
+        url = 'https://repo.legacyfabric.net/repository/legacyfabric/'
+    }
+    maven {
+        name = 'Fabric'
+        url = 'https://maven.fabricmc.net/'
+    }
+    mavenCentral()
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${mcVersion}"
+    mappings "net.legacyfabric:yarn:${yarnVersion}:v2"
+    modImplementation "net.fabricmc:fabric-loader:0.16.10"
+}
+
+processResources {
+    def props = [
+        version    : '1.1.1',
+        mc_version : mcVersion
+    ]
+    inputs.properties props
+
+    filesMatching(['fabric.mod.json']) {
+        expand props
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    it.options.release = 8
+    it.options.encoding = 'UTF-8'
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_1_8
+    targetCompatibility = JavaVersion.VERSION_1_8
+}
+
+jar {
+    from('../LICENSE') {
+        rename { "${it}_${base.archivesName.get()}" }
+    }
+}

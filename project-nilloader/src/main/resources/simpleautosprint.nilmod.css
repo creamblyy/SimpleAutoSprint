@@ -1,0 +1,10 @@
+@nilmod {
+    name: "SimpleAutoSprint";
+    description: "Lightweight automatic sprinting mod for Minecraft 1.12.2.";
+    authors: "creamblyy";
+    version: "1.1.1";
+}
+
+entrypoints {
+    premain: "creamblyy.simpleautosprint.nil.SimpleAutoSprintPremain";
+}

@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "simpleautosprint",
+  "version": "1.1.1",
+  "name": "SimpleAutoSprint",
+  "description": "Lightweight automatic sprinting mod for Better Than Adventure! (BTA 7.3).",
+  "authors": [
+    "creamblyy"
+  ],
+  "contact": {
+    "homepage": "https://modrinth.com/mod/simple-auto-sprint",
+    "sources": "https://github.com/creamblyy/SimpleAutoSprint",
+    "issues": "https://github.com/creamblyy/SimpleAutoSprint/issues"
+  },
+  "license": "LGPL-3.0-or-later",
+  "environment": "client",
+  "entrypoints": {
+    "main": [
+      "creamblyy.simpleautosprint.bta.SimpleAutoSprintBTA"
+    ]
+  },
+  "mixins": [
+    "simpleautosprint.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.15.0"
+  }
+}

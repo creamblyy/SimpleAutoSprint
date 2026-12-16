@@ -1,10 +1,14 @@
 {
     "required": true,
+    "minVersion": "0.8",
     "package": "creamblyy.simpleautosprint.mixin",
     "compatibilityLevel": "JAVA_25",
     "client": [
         "LocalPlayerMixin",
-        "PlayerEntityMixin"
+        "PlayerEntityMixin",
+        "OptionsMixin",
+        "MinecraftMixin",
+        "HudMixin"
     ],
     "injectors": {
         "defaultRequire": 1

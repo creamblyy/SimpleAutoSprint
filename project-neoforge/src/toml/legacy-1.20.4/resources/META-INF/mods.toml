@@ -25,7 +25,7 @@ side="CLIENT"
 
 [[dependencies.simpleautosprint]]
 modId="cloth_config"
-mandatory=true
+mandatory=false
 versionRange="[${cloth_config_min},)"
 ordering="NONE"
 side="CLIENT"

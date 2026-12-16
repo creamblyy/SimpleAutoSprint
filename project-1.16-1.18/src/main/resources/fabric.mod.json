@@ -24,10 +24,10 @@
     "depends": {
         "fabricloader": ">=${loader_min}",
         "minecraft": "${minecraft_range}",
-        "java": ">=${java_min}",
-        "${cloth_config_id}": ">=${cloth_config_min}"
+        "java": ">=${java_min}"
     },
-    "recommends": {
+    "suggests": {
+        "${cloth_config_id}": ">=${cloth_config_min}",
         "modmenu": ">=${modmenu_min}"
     }
 }

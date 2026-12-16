@@ -5,7 +5,7 @@
     "refmap": "simpleautosprint.refmap.json",
     "client": [
         "LocalPlayerMixin",
-        "PlayerEntityMixin"
+        "PlayerEntityMixin", "OptionsMixin", "MinecraftMixin", "HudMixin"
     ],
     "injectors": {
         "defaultRequire": 1

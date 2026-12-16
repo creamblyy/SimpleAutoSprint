@@ -1,0 +1,22 @@
+{
+  "text.autoconfig.simpleautosprint.title": "SimpleAutoSprint 设置",
+  "text.autoconfig.simpleautosprint.option.isAutoSprintEnabled": "自动疾跑",
+  "text.autoconfig.simpleautosprint.option.isAutoSprintEnabled.@Tooltip": "向前移动时自动保持疾跑",
+  "text.autoconfig.simpleautosprint.option.keepSprintAfterAttack": "攻击后保持疾跑",
+  "text.autoconfig.simpleautosprint.option.keepSprintAfterAttack.@Tooltip": "攻击生物或玩家时不会取消疾跑",
+  "text.autoconfig.simpleautosprint.option.keepSprintOnLadders": "攀爬梯子时保持疾跑",
+  "text.autoconfig.simpleautosprint.option.keepSprintOnLadders.@Tooltip": "攀爬梯子和藤蔓时保持疾跑",
+  "text.autoconfig.simpleautosprint.option.keepSprintInWater": "水中保持疾跑",
+  "text.autoconfig.simpleautosprint.option.keepSprintInWater.@Tooltip": "在浅水中保持疾跑",
+  "text.autoconfig.simpleautosprint.option.keepSprintOnCollision": "碰撞时保持疾跑",
+  "text.autoconfig.simpleautosprint.option.keepSprintOnCollision.@Tooltip": "碰到墙壁时不会取消疾跑",
+  "text.autoconfig.simpleautosprint.option.sprintWhileFlying": "飞行时自动疾跑",
+  "text.autoconfig.simpleautosprint.option.sprintWhileFlying.@Tooltip": "创造模式飞行时启用自动疾跑",
+  "text.autoconfig.simpleautosprint.option.showHudIndicator": "显示 HUD 指示器",
+  "text.autoconfig.simpleautosprint.option.showHudIndicator.@Tooltip": "在屏幕左上角显示简洁的疾跑状态",
+  "key.simpleautosprint.toggle": "切换自动疾跑",
+  "message.simpleautosprint.enabled": "自动疾跑：开",
+  "message.simpleautosprint.disabled": "自动疾跑：关",
+  "hud.simpleautosprint.sprinting": "[疾跑中]",
+  "hud.simpleautosprint.ready": "[自动疾跑]"
+}
