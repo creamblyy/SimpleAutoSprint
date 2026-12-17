@@ -12,7 +12,7 @@ if (!targetPropsFile.exists()) {
 def targetProps = new Properties()
 targetPropsFile.withInputStream { targetProps.load(it) }
 
-def modVersion = '1.2.0'
+def modVersion = '1.2.1'
 def javaVer = Integer.parseInt(targetProps.getProperty('java_version'))
 def compatDir = targetProps.getProperty('compat_dir')
 def hudCompat = (mcTarget == '1.20.1') ? 'hud-graphics' : ((mcTarget == '1.19.2') ? 'hud-pose' : null)
@@ -29,15 +29,6 @@ java {
     targetCompatibility = JavaVersion.toVersion(javaVer)
 }
 
-legacyForge {
-    version = targetProps.getProperty('forge_version')
-}
-
-mixin {
-    add sourceSets.main, 'simpleautosprint.refmap.json'
-    config 'simpleautosprint.mixins.json'
-}
-
 sourceSets {
     main {
         java {
@@ -47,6 +38,40 @@ sourceSets {
             }
         }
     }
+    audit {
+        compileClasspath += main.compileClasspath + main.output
+        runtimeClasspath += main.runtimeClasspath + main.output
+        java {
+            srcDir '../audit-forge/src/main/java'
+        }
+        resources {
+            srcDir '../audit-forge/src/main/resources'
+        }
+    }
+}
+
+legacyForge {
+    version = targetProps.getProperty('forge_version')
+    runs {
+        mixinAudit {
+            client()
+            jvmArguments.addAll('-Dsimpleautosprint.mixinAudit=true', '-Dmixin.debug.verify=true', '-Dmixin.debug.strict=true')
+            gameDirectory = project.file("build/run-audit-${mcTarget}")
+        }
+    }
+    mods {
+        simpleautosprint {
+            sourceSet(sourceSets.main)
+        }
+        simpleautosprint_audit {
+            sourceSet(sourceSets.audit)
+        }
+    }
+}
+
+mixin {
+    add sourceSets.main, 'simpleautosprint.refmap.json'
+    config 'simpleautosprint.mixins.json'
 }
 
 repositories {
@@ -57,7 +82,7 @@ repositories {
 }
 
 dependencies {
-    modImplementation "maven.modrinth:cloth-config:${targetProps.getProperty('cloth_config_version')}"
+    modCompileOnly "maven.modrinth:cloth-config:${targetProps.getProperty('cloth_config_version')}"
     annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
 }
 
@@ -75,6 +100,14 @@ processResources {
 
     filesMatching(['META-INF/mods.toml', 'simpleautosprint.mixins.json']) {
         expand props
+    }
+}
+
+tasks.named('processAuditResources', ProcessResources).configure {
+    def auditProps = [loader_range: targetProps.getProperty('loader_range')]
+    inputs.properties auditProps
+    filesMatching('META-INF/mods.toml') {
+        expand auditProps
     }
 }
 

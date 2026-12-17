@@ -5,8 +5,9 @@ issueTrackerURL="https://github.com/creamblyy/SimpleAutoSprint/issues"
 
 [[mods]]
 modId="simpleautosprint"
-version="1.2.0"
+version="1.2.1"
 displayName="SimpleAutoSprint"
+logoFile="assets/simpleautosprint/icon.png"
 displayURL="https://github.com/creamblyy/SimpleAutoSprint"
 authors="creamblyy"
 description='''Automatically maintains sprint state and prevents sprint reset on various events.'''

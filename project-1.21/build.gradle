@@ -11,7 +11,7 @@ if (!targetPropsFile.exists()) {
 def targetProps = new Properties()
 targetPropsFile.withInputStream { targetProps.load(it) }
 
-def modVersion = '1.2.0'
+def modVersion = '1.2.1'
 def compatDir = targetProps.getProperty('compat_dir')
 def keyCompat = (mcTarget in ['1.21.9', '1.21.10', '1.21.11']) ? 'key-category' : 'key-legacy'
 version = "${modVersion}-${targetProps.getProperty('jar_suffix')}"
@@ -26,6 +26,28 @@ sourceSets {
         java {
             srcDir "src/compat/${compatDir}/java"
             srcDir "src/compat/${keyCompat}/java"
+        }
+    }
+    audit {
+        compileClasspath += main.compileClasspath + main.output
+        runtimeClasspath += main.runtimeClasspath + main.output
+        java {
+            srcDir '../audit-fabric/src/main/java'
+        }
+        resources {
+            srcDir '../audit-fabric/src/main/resources'
+        }
+    }
+}
+
+loom {
+    runs {
+        mixinAudit {
+            client()
+            source(sourceSets.audit)
+            vmArgs "-Dsimpleautosprint.mixinAudit=true", "-Dmixin.debug.verify=true", "-Dmixin.debug.strict=true"
+            runDir "build/run-audit"
+            ideConfigGenerated false
         }
     }
 }
@@ -49,8 +71,8 @@ dependencies {
     minecraft "com.mojang:minecraft:${targetProps.getProperty('minecraft_version')}"
     mappings loom.officialMojangMappings()
     modImplementation "net.fabricmc:fabric-loader:${targetProps.getProperty('loader_version')}"
-    modImplementation "maven.modrinth:cloth-config:${targetProps.getProperty('cloth_config_version')}"
-    modImplementation "maven.modrinth:modmenu:${targetProps.getProperty('modmenu_version')}"
+    modCompileOnly "maven.modrinth:cloth-config:${targetProps.getProperty('cloth_config_version')}"
+    modCompileOnly "maven.modrinth:modmenu:${targetProps.getProperty('modmenu_version')}"
 }
 
 processResources {

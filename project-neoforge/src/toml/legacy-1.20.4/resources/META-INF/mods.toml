@@ -6,26 +6,27 @@ license="LGPL-3.0-or-later"
 modId="simpleautosprint"
 version="${version}"
 displayName="SimpleAutoSprint"
+logoFile="assets/simpleautosprint/icon.png"
 authors="creamblyy"
 description='''Automatically maintains sprint state and prevents sprint reset on various events.'''
 
 [[dependencies.simpleautosprint]]
 modId="neoforge"
-mandatory=true
+type="required"
 versionRange="${neoforge_range}"
 ordering="NONE"
 side="CLIENT"
 
 [[dependencies.simpleautosprint]]
 modId="minecraft"
-mandatory=true
+type="required"
 versionRange="${minecraft_range}"
 ordering="NONE"
 side="CLIENT"
 
 [[dependencies.simpleautosprint]]
 modId="cloth_config"
-mandatory=false
+type="optional"
 versionRange="[${cloth_config_min},)"
 ordering="NONE"
 side="CLIENT"

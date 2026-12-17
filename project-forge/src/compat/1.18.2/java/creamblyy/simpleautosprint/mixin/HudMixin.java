@@ -37,6 +37,11 @@ public abstract class HudMixin {
         TranslatableComponent label = new TranslatableComponent(
             this.minecraft.player.isSprinting() ? "hud.simpleautosprint.sprinting" : "hud.simpleautosprint.ready"
         );
-        this.getFont().drawShadow(poseStack, label, 6.0F, 6.0F, 0xFFFFFFFF);
+        int x = 6;
+        if (config.getHudPosition() == SimpleAutoSprintConfig.HudPosition.TOP_RIGHT) {
+            int screenWidth = this.minecraft.getWindow().getGuiScaledWidth();
+            x = Math.max(6, screenWidth - this.getFont().width(label) - 6);
+        }
+        this.getFont().drawShadow(poseStack, label, (float) x, 6.0F, 0xFFFFFFFF);
     }
 }

@@ -6,6 +6,7 @@
 import json
 import os
 import re
+import struct
 import subprocess
 import sys
 import zipfile
@@ -40,11 +41,19 @@ def check_fabric_metadata(zf: zipfile.ZipFile, jar_name: str, errors: list[str])
         if "cloth-config" in dep_id or "cloth_config" in dep_id or "fabric-api" in dep_id or dep_id == "fabric":
             errors.append(f"{jar_name}: forbidden required dependency '{dep_id}' in fabric.mod.json")
 
+    if data.get("icon") != "assets/simpleautosprint/icon.png":
+        errors.append(f"{jar_name}: missing or mismatched 'icon' in fabric.mod.json")
+
 
 def check_toml_metadata(zf: zipfile.ZipFile, entry: str, jar_name: str, errors: list[str]) -> None:
     text = zf.read(entry).decode("utf-8", errors="replace")
+    if not re.search(r'logoFile\s*=\s*"assets/simpleautosprint/icon\.png"', text):
+        errors.append(f"{jar_name}: missing or mismatched 'logoFile' in {entry}")
+    is_neoforge = "neoforge-" in jar_name
     blocks = text.split("[[dependencies.")
     for block in blocks[1:]:
+        if is_neoforge and re.search(r'\bmandatory\s*=', block):
+            errors.append(f"{jar_name}: NeoForge rejects deprecated 'mandatory' in {entry}; use 'type'")
         if re.search(r'modId\s*=\s*"cloth[-_]config2?"', block):
             if re.search(r'mandatory\s*=\s*true', block) or re.search(r'type\s*=\s*"required"', block):
                 errors.append(f"{jar_name}: cloth_config is still marked required in {entry}")
@@ -116,7 +125,25 @@ def verify_jar(jar_path: Path, javap: str) -> list[str]:
         if "META-INF/mods.toml" in names:
             check_toml_metadata(zf, "META-INF/mods.toml", jar_path.name, errors)
 
-        # 4. Bytecode constant-pool check (no direct me/shedaniel/ or com/terraformersmc/ refs outside optional bridges)
+        # 4. Icon asset present and valid square PNG
+        icon_entry = "assets/simpleautosprint/icon.png"
+        if icon_entry not in names:
+            errors.append(f"{jar_path.name}: missing {icon_entry}")
+        else:
+            icon_bytes = zf.read(icon_entry)
+            if len(icon_bytes) < 24 or icon_bytes[:8] != b"\x89PNG\r\n\x1a\n" or icon_bytes[12:16] != b"IHDR":
+                errors.append(f"{jar_path.name}: invalid PNG in {icon_entry}")
+            else:
+                w, h = struct.unpack(">II", icon_bytes[16:24])
+                if w == 0 or w != h:
+                    errors.append(f"{jar_path.name}: icon must be non-empty square PNG, got {w}x{h}")
+
+        # 5. Ensure test/audit classes are never leaked into production JARs
+        audit_leaks = [n for n in names if "simpleautosprint/audit/" in n]
+        if audit_leaks:
+            errors.append(f"{jar_path.name}: audit classes leaked into JAR: {audit_leaks}")
+
+        # 6. Bytecode constant-pool check (no direct me/shedaniel/ or com/terraformersmc/ refs outside optional bridges)
         check_bytecode_zero_dep(jar_path, zf, javap, errors)
 
     return errors

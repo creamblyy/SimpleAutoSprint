@@ -3,6 +3,7 @@
 
 package creamblyy.simpleautosprint.config;
 
+import java.util.Locale;
 import me.shedaniel.clothconfig2.api.ConfigBuilder;
 import me.shedaniel.clothconfig2.api.ConfigCategory;
 import me.shedaniel.clothconfig2.api.ConfigEntryBuilder;
@@ -77,6 +78,16 @@ public final class ClothConfigScreenFactory {
             .setDefaultValue(false)
             .setTooltip(Component.translatable("text.autoconfig.simpleautosprint.option.showHudIndicator.@Tooltip"))
             .setSaveConsumer(val -> config.showHudIndicator = val)
+            .build());
+
+        general.addEntry(eb.startEnumSelector(
+                Component.translatable("text.autoconfig.simpleautosprint.option.hudPosition"),
+                SimpleAutoSprintConfig.HudPosition.class,
+                config.getHudPosition())
+            .setDefaultValue(SimpleAutoSprintConfig.HudPosition.TOP_LEFT)
+            .setEnumNameProvider(pos -> Component.translatable("text.autoconfig.simpleautosprint.option.hudPosition." + pos.name().toLowerCase(Locale.ROOT)))
+            .setTooltip(Component.translatable("text.autoconfig.simpleautosprint.option.hudPosition.@Tooltip"))
+            .setSaveConsumer(val -> config.hudPosition = val)
             .build());
 
         return builder.build();

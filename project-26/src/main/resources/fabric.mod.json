@@ -13,6 +13,7 @@
         "issues": "https://github.com/creamblyy/SimpleAutoSprint/issues"
     },
     "license": "LGPL-3.0-or-later",
+    "icon": "assets/simpleautosprint/icon.png",
     "environment": "client",
     "entrypoints": {
         "client": [

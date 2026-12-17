@@ -3,7 +3,7 @@ plugins {
     id 'org.spongepowered.mixin' version '0.7.+'
 }
 
-version = '1.2.0-forge-1.16.5'
+version = '1.2.1-forge-1.16.5'
 group = 'creamblyy.simpleautosprint'
 
 base {
