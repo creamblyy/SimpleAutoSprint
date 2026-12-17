@@ -34,7 +34,12 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: "9.9.4" }
       - working-directory: project-26
-        run: gradle build -Pmc=${{ matrix.mc }} --no-daemon
+        run: |
+          for attempt in 1 2 3; do
+            gradle build -Pmc=${{ matrix.mc }} --no-daemon && exit 0
+            sleep $((attempt * 15))
+          done
+          exit 1
       - run: python3 scripts/verify_jars.py project-26/build/libs
       - uses: actions/upload-artifact@v4
         with:
@@ -55,7 +60,12 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: "9.9.4" }
       - working-directory: project-1.21
-        run: gradle build -Pmc=${{ matrix.mc }} --no-daemon
+        run: |
+          for attempt in 1 2 3; do
+            gradle build -Pmc=${{ matrix.mc }} --no-daemon && exit 0
+            sleep $((attempt * 15))
+          done
+          exit 1
       - run: python3 scripts/verify_jars.py project-1.21/build/libs
       - uses: actions/upload-artifact@v4
         with:
@@ -94,7 +104,12 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: "9.9.4" }
       - working-directory: ${{ matrix.dir }}
-        run: gradle build -Pmc=${{ matrix.mc }} --no-daemon
+        run: |
+          for attempt in 1 2 3; do
+            gradle build -Pmc=${{ matrix.mc }} --no-daemon && exit 0
+            sleep $((attempt * 15))
+          done
+          exit 1
       - run: python3 scripts/verify_jars.py "${{ matrix.dir }}/build/libs"
       - uses: actions/upload-artifact@v4
         with:
@@ -115,7 +130,12 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: "9.9.4" }
       - working-directory: project-neoforge
-        run: gradle build -Pmc=${{ matrix.mc }} --no-daemon
+        run: |
+          for attempt in 1 2 3; do
+            gradle build -Pmc=${{ matrix.mc }} --no-daemon && exit 0
+            sleep $((attempt * 15))
+          done
+          exit 1
       - run: python3 scripts/verify_jars.py project-neoforge/build/libs
       - uses: actions/upload-artifact@v4
         with:
@@ -136,7 +156,12 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: "9.9.4" }
       - working-directory: project-forge
-        run: gradle build -Pmc=${{ matrix.mc }} --no-daemon
+        run: |
+          for attempt in 1 2 3; do
+            gradle build -Pmc=${{ matrix.mc }} --no-daemon && exit 0
+            sleep $((attempt * 15))
+          done
+          exit 1
       - run: python3 scripts/verify_jars.py project-forge/build/libs
       - uses: actions/upload-artifact@v4
         with:
@@ -153,7 +178,12 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: "8.10.2" }
       - working-directory: project-forge-1.16.5
-        run: gradle build --no-daemon
+        run: |
+          for attempt in 1 2 3; do
+            gradle build --no-daemon && exit 0
+            sleep $((attempt * 15))
+          done
+          exit 1
       - run: python3 scripts/verify_jars.py project-forge-1.16.5/build/libs
       - uses: actions/upload-artifact@v4
         with:

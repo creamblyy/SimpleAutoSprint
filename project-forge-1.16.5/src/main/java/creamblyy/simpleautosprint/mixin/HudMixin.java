@@ -3,15 +3,15 @@
 
 package creamblyy.simpleautosprint.mixin;
 
-import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.blaze3d.matrix.MatrixStack;
 import creamblyy.simpleautosprint.config.SimpleAutoSprintConfig;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.Gui;
-import net.minecraft.client.gui.GuiComponent;
-import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.TextComponent;
-import net.minecraft.network.chat.TranslatableComponent;
+import net.minecraft.client.gui.AbstractGui;
+import net.minecraft.client.gui.FontRenderer;
+import net.minecraft.client.gui.IngameGui;
+import net.minecraft.util.text.ITextComponent;
+import net.minecraft.util.text.StringTextComponent;
+import net.minecraft.util.text.TranslationTextComponent;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -19,17 +19,17 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-@Mixin(Gui.class)
+@Mixin(IngameGui.class)
 public abstract class HudMixin {
     @Shadow
     @Final
     private Minecraft minecraft;
 
     @Shadow
-    public abstract Font getFont();
+    public abstract FontRenderer getFont();
 
     @Inject(method = "render", at = @At("TAIL"))
-    private void simpleautosprint$renderHud(PoseStack poseStack, float partialTick, CallbackInfo ci) {
+    private void simpleautosprint$renderHud(MatrixStack matrixStack, float partialTick, CallbackInfo ci) {
         SimpleAutoSprintConfig config = SimpleAutoSprintConfig.getInstance();
         if (config == null || !config.showHudIndicator || !config.isAutoSprintEnabled) {
             return;
@@ -42,9 +42,9 @@ public abstract class HudMixin {
             return;
         }
         String custom = config.getHudCustomText();
-        Component label = custom.isEmpty()
-            ? new TranslatableComponent(sprinting ? "hud.simpleautosprint.sprinting" : "hud.simpleautosprint.ready")
-            : new TextComponent(custom);
+        ITextComponent label = custom.isEmpty()
+            ? new TranslationTextComponent(sprinting ? "hud.simpleautosprint.sprinting" : "hud.simpleautosprint.ready")
+            : new StringTextComponent(custom);
         int padX = config.hudBackground ? 4 : 0;
         int padY = config.hudBackground ? 2 : 0;
         int boxW = this.getFont().width(label) + padX * 2;
@@ -52,8 +52,8 @@ public abstract class HudMixin {
         int x = config.resolveHudX(this.minecraft.getWindow().getGuiScaledWidth(), boxW);
         int y = config.resolveHudY(this.minecraft.getWindow().getGuiScaledHeight(), boxH);
         if (config.hudBackground) {
-            GuiComponent.fill(poseStack, x, y, x + boxW, y + boxH, 0x70000000);
+            AbstractGui.fill(matrixStack, x, y, x + boxW, y + boxH, 0x70000000);
         }
-        this.getFont().drawShadow(poseStack, label, (float) (x + padX), (float) (y + padY + (config.hudBackground ? 1 : 0)), 0xFFFFFFFF);
+        this.getFont().drawShadow(matrixStack, label, (float) (x + padX), (float) (y + padY + (config.hudBackground ? 1 : 0)), 0xFFFFFFFF);
     }
 }

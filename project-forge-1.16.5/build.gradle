@@ -14,7 +14,6 @@ sourceSets {
     main {
         java {
             srcDir '../shared/src/main/java'
-            srcDir '../shared/src/ui/ui-116/java'
         }
     }
 }
