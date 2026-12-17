@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="118" height="44" viewBox="0 0 118 44">
+  <rect width="118" height="44" rx="11" fill="#F4F4F5"/>
+  
+  <rect x="6" y="6.0" width="32" height="32" rx="8" fill="#09090B"/>
+  <g transform="translate(22.0, 22.0) scale(0.78) translate(-22.0, -20.0)">
+    <path fill="#FFFFFF" d="M21.3 6.404a1.4 1.4 0 0 1 1.4 0l10.726 6.192c.433.25.7.713.7 1.213v12.384c0 .5-.267.962-.7 1.212L22.7 33.597a1.4 1.4 0 0 1-1.4 0l-10.725-6.192a1.4 1.4 0 0 1-.7-1.212V13.809c0-.5.267-.963.7-1.213z"/>
+  </g>
+  <text x="48" y="16" font-family="'Segoe UI', 'Inter', 'Roboto', Arial, sans-serif" font-size="8.5" font-weight="700" letter-spacing="0.65" fill="#52525B">PORTED TO</text>
+  <text x="48" y="33.5" font-family="'Segoe UI', 'Inter', 'Roboto', Arial, sans-serif" font-size="16" font-weight="800" letter-spacing="-0.2" fill="#09090B">Rift</text>
+  <rect x="48" y="39" width="28" height="2.5" rx="1.25" fill="#94A3B8"/>
+</svg>

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="147" height="44" viewBox="0 0 147 44">
+  <rect width="147" height="44" rx="11" fill="#F4F4F5"/>
+  
+  <rect x="6" y="6.0" width="32" height="32" rx="8" fill="#09090B"/>
+  <g transform="translate(22.0, 22.0) scale(0.74) translate(-22.6, -19.7)">
+    <path fill="#FFFFFF" d="M8.402 12.45h4.914l3.381 8.239h.17l3.381-8.239h4.915v14.546h-3.864v-8.41h-.113l-3.239 8.296h-2.33L12.38 18.53h-.114v8.466H8.402zm18.633 14.546V12.45h3.948v11.364h5.881v3.182z"/>
+  </g>
+  <text x="48" y="16" font-family="'Segoe UI', 'Inter', 'Roboto', Arial, sans-serif" font-size="8.5" font-weight="700" letter-spacing="0.65" fill="#52525B">PORTED TO</text>
+  <text x="48" y="33.5" font-family="'Segoe UI', 'Inter', 'Roboto', Arial, sans-serif" font-size="16" font-weight="800" letter-spacing="-0.2" fill="#09090B">ModLoader</text>
+  <rect x="48" y="39" width="82" height="2.5" rx="1.25" fill="#F5B841"/>
+</svg>

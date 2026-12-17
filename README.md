@@ -4,13 +4,20 @@
 
 <br>
 
-[![Modrinth](https://img.shields.io/badge/Modrinth-Simple%20Auto%20Sprint-000000?style=for-the-badge)](https://modrinth.com/mod/simple-auto-sprint)
-[![License](https://img.shields.io/badge/License-LGPL--3.0--or--later-000000?style=for-the-badge)](LICENSE)
-[![Discord](https://img.shields.io/badge/Discord-Join%20Server-000000?style=for-the-badge)](https://discord.gg/mVmcVgmpV3)
-[![Fabric](https://img.shields.io/badge/Fabric-1.16.5%20%E2%80%93%2026.4-000000?style=for-the-badge)](https://modrinth.com/mod/simple-auto-sprint/versions?l=fabric)
-[![Quilt](https://img.shields.io/badge/Quilt-1.16.5%20%E2%80%93%2026.3-000000?style=for-the-badge)](https://modrinth.com/mod/simple-auto-sprint/versions?l=quilt)
-[![NeoForge](https://img.shields.io/badge/NeoForge-1.20.4%20%E2%80%93%2026.4-000000?style=for-the-badge)](https://modrinth.com/mod/simple-auto-sprint/versions?l=neoforge)
-[![Forge](https://img.shields.io/badge/Forge-1.8.9%20%E2%80%93%201.20.1-000000?style=for-the-badge)](https://modrinth.com/mod/simple-auto-sprint/versions?l=forge)
+<a href="https://modrinth.com/mod/simple-auto-sprint/versions?l=fabric"><img src="assets/badges/fabric.svg" alt="Fabric" height="42"></a>
+<a href="https://modrinth.com/mod/simple-auto-sprint/versions?l=quilt"><img src="assets/badges/quilt.svg" alt="Quilt" height="42"></a>
+<a href="https://modrinth.com/mod/simple-auto-sprint/versions?l=neoforge"><img src="assets/badges/neoforge.svg" alt="NeoForge" height="42"></a>
+<a href="https://modrinth.com/mod/simple-auto-sprint/versions?l=forge"><img src="assets/badges/forge.svg" alt="Forge" height="42"></a>
+<br>
+<a href="https://modrinth.com/mod/simple-auto-sprint/versions?l=liteloader"><img src="assets/badges/liteloader.svg" alt="LiteLoader" height="42"></a>
+<a href="https://modrinth.com/mod/simple-auto-sprint/versions?l=rift"><img src="assets/badges/rift.svg" alt="Rift" height="42"></a>
+<a href="https://modrinth.com/mod/simple-auto-sprint/versions?l=modloader"><img src="assets/badges/modloader.svg" alt="ModLoader" height="42"></a>
+<br>
+<a href="https://modrinth.com/mod/simple-auto-sprint/versions"><img src="assets/badges/modrinth.svg" alt="Modrinth" height="42"></a>
+<a href="https://github.com/creamblyy/SimpleAutoSprint"><img src="assets/badges/github.svg" alt="GitHub" height="42"></a>
+<a href="https://discord.gg/mVmcVgmpV3"><img src="assets/badges/discord.svg" alt="Discord" height="42"></a>
+<img src="assets/badges/zerodeps.svg" alt="0 Deps" height="42">
+<img src="assets/badges/clientside.svg" alt="Client Only" height="42">
 
 </div>
 

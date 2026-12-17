@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="132" height="44" viewBox="0 0 132 44">
+  <rect width="132" height="44" rx="11" fill="#F4F4F5"/>
+  
+  <rect x="6" y="6.0" width="32" height="32" rx="8" fill="#09090B"/>
+  <g transform="translate(22.0, 22.0) scale(0.86) translate(-21.0, -20.0)">
+    <path fill="#FFFFFF" fill-opacity="1.0" d="M22.972 8v2h1.938v2h1.939v2h1.938v2h1.939v-2h-1.939v-2H26.85v-2h-1.94V8z"/><path fill="#FFFFFF" fill-opacity="0.86" d="M22.972 10v2h1.938v-2z"/><path fill="#FFFFFF" fill-opacity="1.0" d="M21.033 12v4h-3.878v2h-1.938v2h-1.939v4h1.939v2.001h1.938v2h3.878v-4h-1.939v-2h3.877v2h1.939v-4h-1.94v-2h3.877v-2H24.91v-2h-1.94v-2z"/><path fill="#FFFFFF" fill-opacity="0.74" d="M24.91 12v2h1.938v-2z"/><path fill="#FFFFFF" fill-opacity="0.86" d="M19.094 14v2h1.938v-2z"/><path fill="#FFFFFF" fill-opacity="0.74" d="M26.848 14v2h1.939v-2z"/><path fill="#FFFFFF" fill-opacity="0.86" d="M21.032 16v2h1.939v-2z"/><path fill="#FFFFFF" fill-opacity="0.74" d="M28.787 16v2h1.939v-2z"/><path fill="#FFFFFF" fill-opacity="0.86" d="M22.972 18v2h3.877v-2z"/><path fill="#FFFFFF" fill-opacity="0.74" d="M26.848 18v2H24.91v4h1.938v-2h1.939v-4z"/><path fill="#FFFFFF" fill-opacity="0.42" d="M30.726 18v2h1.938v-2z"/><path fill="#FFFFFF" fill-opacity="0.86" d="M17.156 20v2h1.938v-2z"/><path fill="#FFFFFF" fill-opacity="0.62" d="M11.34 22v2h1.938v2.001h1.939v2h1.938v2h1.94v-2h-1.94v-2h-1.938v-2h-1.939v-2z"/><path fill="#FFFFFF" fill-opacity="0.86" d="M19.094 22v2h3.877v-2z"/><path fill="#FFFFFF" fill-opacity="0.52" d="M11.34 24v2.001h1.938v-2z"/><path fill="#FFFFFF" fill-opacity="0.74" d="M21.032 24v4.001h1.939v-2h1.938v-2z"/><path fill="#FFFFFF" fill-opacity="0.52" d="M13.278 26.001v2h1.939v-2zm1.939 2v2h1.938v-2z"/><path fill="#FFFFFF" fill-opacity="0.74" d="M19.094 28.001v2h1.938v-2z"/><path fill="#FFFFFF" fill-opacity="0.52" d="M17.156 30.001v2h1.938v-2z"/>
+  </g>
+  <text x="48" y="16" font-family="'Segoe UI', 'Inter', 'Roboto', Arial, sans-serif" font-size="8.5" font-weight="700" letter-spacing="0.65" fill="#52525B">SUPPORTED ON</text>
+  <text x="48" y="33.5" font-family="'Segoe UI', 'Inter', 'Roboto', Arial, sans-serif" font-size="16" font-weight="800" letter-spacing="-0.2" fill="#09090B">Fabric</text>
+  <rect x="48" y="39" width="51" height="2.5" rx="1.25" fill="#DBD0B4"/>
+</svg>
