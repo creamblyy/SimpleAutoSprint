@@ -31,14 +31,23 @@ public abstract class HudMixin {
         if (this.minecraft == null || this.minecraft.player == null || this.minecraft.options.hideGui) {
             return;
         }
-        Component label = Component.translatable(
-            this.minecraft.player.isSprinting() ? "hud.simpleautosprint.sprinting" : "hud.simpleautosprint.ready"
-        );
-        int x = 6;
-        if (config.getHudPosition() == SimpleAutoSprintConfig.HudPosition.TOP_RIGHT) {
-            int screenWidth = this.minecraft.getWindow().getGuiScaledWidth();
-            x = Math.max(6, screenWidth - this.minecraft.font.width(label) - 6);
+        boolean sprinting = this.minecraft.player.isSprinting();
+        if (config.hudOnlyWhenSprinting && !sprinting) {
+            return;
         }
-        graphics.text(this.minecraft.font, label, x, 6, 0xFFFFFFFF, true);
+        String custom = config.getHudCustomText();
+        Component label = custom.isEmpty()
+            ? Component.translatable(sprinting ? "hud.simpleautosprint.sprinting" : "hud.simpleautosprint.ready")
+            : Component.literal(custom);
+        int padX = config.hudBackground ? 4 : 0;
+        int padY = config.hudBackground ? 2 : 0;
+        int boxW = this.minecraft.font.width(label) + padX * 2;
+        int boxH = 9 + padY * 2;
+        int x = config.resolveHudX(this.minecraft.getWindow().getGuiScaledWidth(), boxW);
+        int y = config.resolveHudY(this.minecraft.getWindow().getGuiScaledHeight(), boxH);
+        if (config.hudBackground) {
+            graphics.fill(x, y, x + boxW, y + boxH, 0x70000000);
+        }
+        graphics.text(this.minecraft.font, label, x + padX, y + padY + (config.hudBackground ? 1 : 0), 0xFFFFFFFF, true);
     }
 }

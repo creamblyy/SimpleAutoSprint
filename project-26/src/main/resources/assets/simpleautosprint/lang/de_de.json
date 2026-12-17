@@ -22,5 +22,16 @@
   "message.simpleautosprint.enabled": "Auto-Sprint: AN",
   "message.simpleautosprint.disabled": "Auto-Sprint: AUS",
   "hud.simpleautosprint.sprinting": "[Sprinten]",
-  "hud.simpleautosprint.ready": "[Auto-Sprint]"
+  "hud.simpleautosprint.ready": "[Auto-Sprint]",
+  "ui.simpleautosprint.on": "AN",
+  "ui.simpleautosprint.off": "AUS",
+  "ui.simpleautosprint.edit_hud": "HUD...",
+  "ui.simpleautosprint.reset": "Reset",
+  "ui.simpleautosprint.reset_pos": "Pos. Reset",
+  "ui.simpleautosprint.hud_editor_title": "HUD-Editor",
+  "ui.simpleautosprint.hud_drag_hint": "Ziehe die Anzeige an eine beliebige Stelle",
+  "ui.simpleautosprint.hud_text": "HUD-Text",
+  "ui.simpleautosprint.hud_text_hint": "Eigener Text (leer = Standard)",
+  "ui.simpleautosprint.hud_only_sprinting": "Nur Sprint",
+  "ui.simpleautosprint.hud_background": "Hintergrund"
 }

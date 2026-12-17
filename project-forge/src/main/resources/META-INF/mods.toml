@@ -25,10 +25,3 @@ mandatory=true
 versionRange="${minecraft_range}"
 ordering="NONE"
 side="CLIENT"
-
-[[dependencies.simpleautosprint]]
-modId="${cloth_config_id}"
-mandatory=false
-versionRange="[${cloth_config_min},)"
-ordering="NONE"
-side="CLIENT"

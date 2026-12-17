@@ -12,7 +12,7 @@
   "text.autoconfig.simpleautosprint.option.keepSprintOnCollision.@Tooltip": "Не скидати спринт при торканні стін",
   "text.autoconfig.simpleautosprint.option.sprintWhileFlying": "Спринт у польоті (креатив)",
   "text.autoconfig.simpleautosprint.option.sprintWhileFlying.@Tooltip": "Вмикати автоспринт під час польоту в творчому режимі",
-  "text.autoconfig.simpleautosprint.option.showHudIndicator": "Індикатор на екрані (HUD)",
+  "text.autoconfig.simpleautosprint.option.showHudIndicator": "HUD індикатор",
   "text.autoconfig.simpleautosprint.option.showHudIndicator.@Tooltip": "Показувати компактний статус спринту в куті екрана",
   "text.autoconfig.simpleautosprint.option.hudPosition": "Позиція індикатора (HUD)",
   "text.autoconfig.simpleautosprint.option.hudPosition.@Tooltip": "Оберіть кут екрана для відображення статусу спринту",
@@ -22,5 +22,16 @@
   "message.simpleautosprint.enabled": "Автоспринт: УВІМК",
   "message.simpleautosprint.disabled": "Автоспринт: ВИМК",
   "hud.simpleautosprint.sprinting": "[Спринт]",
-  "hud.simpleautosprint.ready": "[Автоспринт]"
+  "hud.simpleautosprint.ready": "[Автоспринт]",
+  "ui.simpleautosprint.on": "Увімк",
+  "ui.simpleautosprint.off": "Вимк",
+  "ui.simpleautosprint.edit_hud": "HUD...",
+  "ui.simpleautosprint.reset": "Скинути",
+  "ui.simpleautosprint.reset_pos": "Скинути поз.",
+  "ui.simpleautosprint.hud_editor_title": "Редактор HUD",
+  "ui.simpleautosprint.hud_drag_hint": "Перетягніть індикатор мишею будь-куди",
+  "ui.simpleautosprint.hud_text": "Текст HUD",
+  "ui.simpleautosprint.hud_text_hint": "Свій текст (порожньо = стандарт)",
+  "ui.simpleautosprint.hud_only_sprinting": "Лише у бігу",
+  "ui.simpleautosprint.hud_background": "Фон"
 }

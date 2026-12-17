@@ -15,7 +15,6 @@ from pathlib import Path
 REQUIRED_LANGS = {"en_us.json", "ru_ru.json", "uk_ua.json", "de_de.json", "es_es.json", "zh_cn.json"}
 FORBIDDEN_CLASS_PREFIXES = ("me/shedaniel/", "com/terraformersmc/")
 ALLOWED_OPTIONAL_CLASSES = {
-    "creamblyy/simpleautosprint/config/ClothConfigScreenFactory.class",
     "creamblyy/simpleautosprint/fabric/integration/ModMenuIntegration.class",
 }
 

@@ -12,7 +12,7 @@
   "text.autoconfig.simpleautosprint.option.keepSprintOnCollision.@Tooltip": "Prevent sprint from being reset when hitting a wall",
   "text.autoconfig.simpleautosprint.option.sprintWhileFlying": "Sprint While Flying",
   "text.autoconfig.simpleautosprint.option.sprintWhileFlying.@Tooltip": "Allow auto sprint while flying in Creative mode",
-  "text.autoconfig.simpleautosprint.option.showHudIndicator": "Show HUD Indicator",
+  "text.autoconfig.simpleautosprint.option.showHudIndicator": "HUD Indicator",
   "text.autoconfig.simpleautosprint.option.showHudIndicator.@Tooltip": "Show a compact sprint status indicator in the top corner",
   "text.autoconfig.simpleautosprint.option.hudPosition": "HUD Indicator Position",
   "text.autoconfig.simpleautosprint.option.hudPosition.@Tooltip": "Choose which top corner displays the sprint status indicator",
@@ -22,5 +22,16 @@
   "message.simpleautosprint.enabled": "Auto Sprint: ON",
   "message.simpleautosprint.disabled": "Auto Sprint: OFF",
   "hud.simpleautosprint.sprinting": "[Sprinting]",
-  "hud.simpleautosprint.ready": "[Auto Sprint]"
+  "hud.simpleautosprint.ready": "[Auto Sprint]",
+  "ui.simpleautosprint.on": "ON",
+  "ui.simpleautosprint.off": "OFF",
+  "ui.simpleautosprint.edit_hud": "Edit HUD",
+  "ui.simpleautosprint.reset": "Reset",
+  "ui.simpleautosprint.reset_pos": "Reset Pos",
+  "ui.simpleautosprint.hud_editor_title": "HUD Editor",
+  "ui.simpleautosprint.hud_drag_hint": "Drag the indicator anywhere on screen",
+  "ui.simpleautosprint.hud_text": "HUD Text",
+  "ui.simpleautosprint.hud_text_hint": "Custom text (empty = default)",
+  "ui.simpleautosprint.hud_only_sprinting": "Only Sprinting",
+  "ui.simpleautosprint.hud_background": "Background"
 }

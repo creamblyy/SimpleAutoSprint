@@ -12,10 +12,11 @@ if (!targetPropsFile.exists()) {
 def targetProps = new Properties()
 targetPropsFile.withInputStream { targetProps.load(it) }
 
-def modVersion = '1.2.1'
+def modVersion = '1.3.0'
 def javaVer = Integer.parseInt(targetProps.getProperty('java_version'))
 def compatDir = targetProps.getProperty('compat_dir')
 def hudCompat = (mcTarget == '1.20.1') ? 'hud-graphics' : ((mcTarget == '1.19.2') ? 'hud-pose' : null)
+def uiCompat = (mcTarget == '1.20.1') ? 'ui-120' : ((mcTarget == '1.19.2') ? 'ui-119-old' : 'ui-117')
 
 version = "${modVersion}-forge-${targetProps.getProperty('jar_suffix')}"
 group = 'creamblyy.simpleautosprint'
@@ -32,6 +33,8 @@ java {
 sourceSets {
     main {
         java {
+            srcDir '../shared/src/main/java'
+            srcDir "../shared/src/ui/${uiCompat}/java"
             srcDir "src/compat/${compatDir}/java"
             if (hudCompat != null) {
                 srcDir "src/compat/${hudCompat}/java"
@@ -82,7 +85,6 @@ repositories {
 }
 
 dependencies {
-    modCompileOnly "maven.modrinth:cloth-config:${targetProps.getProperty('cloth_config_version')}"
     annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
 }
 

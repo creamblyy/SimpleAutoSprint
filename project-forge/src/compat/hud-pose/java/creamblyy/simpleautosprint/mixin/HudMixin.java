@@ -8,6 +8,7 @@ import creamblyy.simpleautosprint.config.SimpleAutoSprintConfig;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.Gui;
+import net.minecraft.client.gui.GuiComponent;
 import net.minecraft.network.chat.Component;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
@@ -34,14 +35,23 @@ public abstract class HudMixin {
         if (this.minecraft == null || this.minecraft.player == null || this.minecraft.options.hideGui) {
             return;
         }
-        Component label = Component.translatable(
-            this.minecraft.player.isSprinting() ? "hud.simpleautosprint.sprinting" : "hud.simpleautosprint.ready"
-        );
-        int x = 6;
-        if (config.getHudPosition() == SimpleAutoSprintConfig.HudPosition.TOP_RIGHT) {
-            int screenWidth = this.minecraft.getWindow().getGuiScaledWidth();
-            x = Math.max(6, screenWidth - this.getFont().width(label) - 6);
+        boolean sprinting = this.minecraft.player.isSprinting();
+        if (config.hudOnlyWhenSprinting && !sprinting) {
+            return;
         }
-        this.getFont().drawShadow(poseStack, label, (float) x, 6.0F, 0xFFFFFFFF);
+        String custom = config.getHudCustomText();
+        Component label = custom.isEmpty()
+            ? Component.translatable(sprinting ? "hud.simpleautosprint.sprinting" : "hud.simpleautosprint.ready")
+            : Component.literal(custom);
+        int padX = config.hudBackground ? 4 : 0;
+        int padY = config.hudBackground ? 2 : 0;
+        int boxW = this.getFont().width(label) + padX * 2;
+        int boxH = 9 + padY * 2;
+        int x = config.resolveHudX(this.minecraft.getWindow().getGuiScaledWidth(), boxW);
+        int y = config.resolveHudY(this.minecraft.getWindow().getGuiScaledHeight(), boxH);
+        if (config.hudBackground) {
+            GuiComponent.fill(poseStack, x, y, x + boxW, y + boxH, 0x70000000);
+        }
+        this.getFont().drawShadow(poseStack, label, (float) (x + padX), (float) (y + padY + (config.hudBackground ? 1 : 0)), 0xFFFFFFFF);
     }
 }

@@ -3,11 +3,10 @@
 
 package creamblyy.simpleautosprint.forge;
 
-import creamblyy.simpleautosprint.config.ClothConfigScreenFactory;
 import creamblyy.simpleautosprint.config.SimpleAutoSprintConfig;
+import creamblyy.simpleautosprint.ui.SimpleAutoSprintScreen;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.fml.ExtensionPoint;
-import net.minecraftforge.fml.ModList;
 import net.minecraftforge.fml.ModLoadingContext;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.loading.FMLEnvironment;
@@ -18,12 +17,10 @@ public class SimpleAutoSprintForge {
     public SimpleAutoSprintForge() {
         if (FMLEnvironment.dist == Dist.CLIENT) {
             SimpleAutoSprintConfig.load(FMLPaths.CONFIGDIR.get().resolve("simpleautosprint.json").toFile());
-            if (ModList.get().isLoaded("cloth-config") || ModList.get().isLoaded("cloth_config")) {
-                ModLoadingContext.get().registerExtensionPoint(
-                    ExtensionPoint.CONFIGGUIFACTORY,
-                    () -> (mc, parent) -> ClothConfigScreenFactory.create(parent)
-                );
-            }
+            ModLoadingContext.get().registerExtensionPoint(
+                ExtensionPoint.CONFIGGUIFACTORY,
+                () -> (mc, parent) -> new SimpleAutoSprintScreen(parent)
+            );
         }
     }
 }

@@ -11,9 +11,10 @@ if (!targetPropsFile.exists()) {
 def targetProps = new Properties()
 targetPropsFile.withInputStream { targetProps.load(it) }
 
-def modVersion = '1.2.1'
+def modVersion = '1.3.0'
 def javaVer = Integer.parseInt(targetProps.getProperty('java_version'))
 def compatDir = targetProps.getProperty('compat_dir')
+def uiCompat = (mcTarget == '1.16.5') ? 'ui-116' : 'ui-117'
 version = "${modVersion}-${targetProps.getProperty('jar_suffix')}"
 group = 'creamblyy.simpleautosprint'
 
@@ -24,6 +25,8 @@ base {
 sourceSets {
     main {
         java {
+            srcDir '../shared/src/main/java'
+            srcDir "../shared/src/ui/${uiCompat}/java"
             srcDir "src/compat/${compatDir}/java"
         }
     }
@@ -70,7 +73,6 @@ dependencies {
     minecraft "com.mojang:minecraft:${targetProps.getProperty('minecraft_version')}"
     mappings loom.officialMojangMappings()
     modImplementation "net.fabricmc:fabric-loader:${targetProps.getProperty('loader_version')}"
-    modCompileOnly "maven.modrinth:cloth-config:${targetProps.getProperty('cloth_config_version')}"
     modCompileOnly "maven.modrinth:modmenu:${targetProps.getProperty('modmenu_version')}"
 }
 

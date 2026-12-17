@@ -62,10 +62,11 @@ public abstract class LocalPlayerMixin {
             return;
         }
         LocalPlayer player = (LocalPlayer) (Object) this;
-        if (!config.sprintWhileFlying && player.getAbilities().flying) { cir.setReturnValue(true); return; }
+        if (!config.sprintWhileFlying && player.getAbilities().flying) {
+            return;
+        }
         boolean onLadder = player.onClimbable();
         if (!config.keepSprintOnLadders && onLadder) {
-            cir.setReturnValue(true);
             return;
         }
         if (!config.keepSprintInWater && player.isInWater()) {
@@ -73,7 +74,7 @@ public abstract class LocalPlayerMixin {
         }
         boolean ignoreCollision = onLadder ? config.keepSprintOnLadders : config.keepSprintOnCollision;
         if (ignoreCollision) {
-            cir.setReturnValue(!this.isSprintingPossible(player.getAbilities().flying) || !this.input.hasForwardImpulse());
+            cir.setReturnValue(!this.isSprintingPossible(player.getAbilities().flying || config.keepSprintInWater) || !this.input.hasForwardImpulse());
         }
     }
 }

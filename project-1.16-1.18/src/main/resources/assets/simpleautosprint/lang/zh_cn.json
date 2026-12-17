@@ -22,5 +22,16 @@
   "message.simpleautosprint.enabled": "自动疾跑：开",
   "message.simpleautosprint.disabled": "自动疾跑：关",
   "hud.simpleautosprint.sprinting": "[疾跑中]",
-  "hud.simpleautosprint.ready": "[自动疾跑]"
+  "hud.simpleautosprint.ready": "[自动疾跑]",
+  "ui.simpleautosprint.on": "开",
+  "ui.simpleautosprint.off": "关",
+  "ui.simpleautosprint.edit_hud": "编辑HUD",
+  "ui.simpleautosprint.reset": "重置",
+  "ui.simpleautosprint.reset_pos": "重置位置",
+  "ui.simpleautosprint.hud_editor_title": "HUD编辑器",
+  "ui.simpleautosprint.hud_drag_hint": "拖动指示器到屏幕任意位置",
+  "ui.simpleautosprint.hud_text": "HUD文本",
+  "ui.simpleautosprint.hud_text_hint": "自定义文本(留空为默认)",
+  "ui.simpleautosprint.hud_only_sprinting": "仅疾跑时",
+  "ui.simpleautosprint.hud_background": "背景"
 }

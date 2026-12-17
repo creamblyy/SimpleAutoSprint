@@ -20,9 +20,11 @@
 
 **Simple Auto Sprint** is a lightweight client-side Minecraft mod by **creamblyy** that automatically maintains sprinting when moving forward and prevents sprint from resetting on attacks, ladders, shallow water, and wall collisions.
 
-- **100% Client-Side** — works in singleplayer and on any multiplayer server.
-- **No Fabric API required** — only **Cloth Config API** is needed.
-- **Live in-game settings** — toggle every feature without restarting (via Mod Menu on Fabric, or the native Mods screen on NeoForge).
+<img src="assets/demo.gif" alt="Simple Auto Sprint demo" width="100%">
+
+- **100% Client-Side** - works in singleplayer and on any multiplayer server.
+- **Zero dependencies** - no Fabric API and no Cloth Config needed, settings screen and draggable HUD editor are built right into the mod.
+- **Live in-game settings & draggable HUD** - drag the sprint indicator anywhere on screen, customize text/background, or show it only while sprinting.
 
 ## Supported Versions
 

@@ -26,10 +26,3 @@ type="required"
 versionRange="${minecraft_range}"
 ordering="NONE"
 side="CLIENT"
-
-[[dependencies.simpleautosprint]]
-modId="cloth_config"
-type="optional"
-versionRange="[${cloth_config_min},)"
-ordering="NONE"
-side="CLIENT"

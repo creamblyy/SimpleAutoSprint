@@ -58,18 +58,17 @@ def build_metadata(jar_path: Path, mod_version: str, project_id: str, changelog:
         ver_part = suffix[len("neoforge-"):]
         loaders = ["neoforge"]
         loader_label = "NeoForge"
-        deps = [{"project_id": CLOTH_CONFIG_ID, "dependency_type": "optional"}]
+        deps = []
     elif suffix.startswith("forge-"):
         ver_part = suffix[len("forge-"):]
         loaders = ["forge"]
         loader_label = "Forge"
-        deps = [{"project_id": CLOTH_CONFIG_ID, "dependency_type": "optional"}]
+        deps = []
     else:
         ver_part = suffix
         loaders = ["fabric"] if ver_part == "26.4" else ["fabric", "quilt"]
         loader_label = "Fabric" if ver_part == "26.4" else "Fabric/Quilt"
         deps = [
-            {"project_id": CLOTH_CONFIG_ID, "dependency_type": "optional"},
             {"project_id": MODMENU_ID, "dependency_type": "optional"},
         ]
 

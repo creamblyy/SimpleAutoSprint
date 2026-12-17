@@ -28,7 +28,6 @@
         "java": ">=${java_min}"
     },
     "suggests": {
-        "cloth-config": ">=${cloth_config_min}",
         "modmenu": ">=${modmenu_min}"
     }
 }

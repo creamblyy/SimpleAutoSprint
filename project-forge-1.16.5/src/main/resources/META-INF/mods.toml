@@ -25,10 +25,3 @@ mandatory=true
 versionRange="[1.16.5,1.16.6)"
 ordering="NONE"
 side="CLIENT"
-
-[[dependencies.simpleautosprint]]
-modId="cloth-config"
-mandatory=false
-versionRange="[4.11.0,)"
-ordering="NONE"
-side="CLIENT"
